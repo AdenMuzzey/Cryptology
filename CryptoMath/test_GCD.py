@@ -1,6 +1,6 @@
 import unittest
 
-from CryptoMath.GCD import extended_gcd, gcd, modInverse
+from GCD import extended_gcd, gcd, modInverse
 
 
 class GcdTests(unittest.TestCase):
