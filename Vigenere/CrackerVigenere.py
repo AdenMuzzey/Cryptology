@@ -1,16 +1,15 @@
 import helper
+from CryptoMath.Frequency import chi_squared_score
 
 
-if __package__:
-    from . import DecryptVigenere
-else:
-    import DecryptVigenere
+import DecryptVigenere
 
 
 ENGLISH_IC_THRESHOLD = 0.055
 
 
 def _letter_values(text):
+    """Return the numeric values of ASCII letters, skipping other characters."""
     values = []
     for char in text:
         if "A" <= char <= "Z":
@@ -21,6 +20,7 @@ def _letter_values(text):
 
 
 def _estimate_key_length(ciphertext, max_key_length):
+    """Estimate the shortest Vigenère key period using index of coincidence."""
     if max_key_length < 1:
         raise ValueError("max_key_length must be at least 1")
 
@@ -52,9 +52,9 @@ def _estimate_key_length(ciphertext, max_key_length):
 
 
 def _estimate_key(ciphertext, key_length):
+    """Choose one Caesar shift per key column using English frequencies."""
     values = _letter_values(ciphertext)
     frequencies = helper.frequency
-    frequency_total = sum(frequencies)
     key_shifts = []
 
     for offset in range(key_length):
@@ -69,10 +69,8 @@ def _estimate_key(ciphertext, key_length):
             for value in column:
                 counts[(value - shift) % 26] += 1
 
-            score = 0
-            for letter, expected_frequency in enumerate(frequencies):
-                expected_count = len(column) * expected_frequency / frequency_total
-                score += (counts[letter] - expected_count) ** 2 / expected_count
+            # The lowest chi-squared score best matches English letter counts.
+            score = chi_squared_score(counts, frequencies)
 
             if score < best_score:
                 best_score = score

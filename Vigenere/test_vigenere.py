@@ -23,6 +23,17 @@ class VigenereTests(unittest.TestCase):
             "ATTACKATDAWN",
         )
 
+    def test_encrypt_and_decrypt_reject_invalid_keys(self):
+        for operation in (
+            EncryptVigenere.vigenere_encrypt,
+            DecryptVigenere.decrypt_vigenere,
+        ):
+            with self.subTest(operation=operation.__name__):
+                with self.assertRaises(ValueError):
+                    operation("TEXT", "")
+                with self.assertRaises(ValueError):
+                    operation("TEXT", "KEY1")
+
     def test_bee_text_round_trips(self):
         bee_text_path = PROJECT_ROOT / "bee.txt"
         plaintext = bee_text_path.read_text(encoding="utf-8")

@@ -3,6 +3,14 @@
 characters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
 letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z']
 numbers = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
+S1 = [
+    0b101, 0b010, 0b001, 0b110, 0b011, 0b100, 0b111, 0b000,
+    0b001, 0b100, 0b110, 0b010, 0b000, 0b111, 0b101, 0b011,
+]
+S2 = [
+    0b100, 0b000, 0b110, 0b101, 0b111, 0b001, 0b011, 0b010,
+    0b101, 0b011, 0b000, 0b111, 0b110, 0b010, 0b001, 0b100,
+]
 frequency = [ 8.167, 1.492, 2.782, 4.253, 12.702, 2.228, 2.015, 6.094, 6.966, 0.153, 0.772, 4.025, 2.406, 6.749, 7.507, 1.929, 0.095, 5.987, 6.327, 9.056, 2.758, 0.978, 2.360, 0.150, 1.974, 0.074  ]
 #https://pi.math.cornell.edu/~mec/2003-2004/cryptography/subs/frequencies.html
 # E 	21912 	  	E 	12.02
@@ -33,8 +41,8 @@ frequency = [ 8.167, 1.492, 2.782, 4.253, 12.702, 2.228, 2.015, 6.094, 6.966, 0.
 # Z 	128 	  	Z 	0.07
 
 
-#converts a string of any characters to a string of only uppercase letters and numbers
 def stripperWithNumbers(word):
+    """Keep alphanumeric characters and return them in uppercase."""
     result = ""
     for c in word:
         if c.isdigit() or c.isalpha():
@@ -42,29 +50,10 @@ def stripperWithNumbers(word):
     return result
 
 def stripper(word):
+    """Keep alphabetic characters and return them in uppercase."""
     result = ""
     for c in word:
         if c.isalpha():
             result += c.upper()
     return result
 
-def modInverse(a, m):
-    for i in range(m):
-        if (a % m) * (i % m) % m == 1:
-            return i
-    return -1
-
-def myGCD(a, b):
-    if a == 0:
-        return b
-    return myGCD(b % a, a)
-
-def myExtendedGCD(a, b):
-    if a == 0:
-        return b, 0, 0, 1
-    m, n, x1, y1 = myExtendedGCD(b%a, a)
-    x = y1 - n/m * x1
-    y = x1
-    return m, n, x, y
-
-# def chinese(x, y, result):

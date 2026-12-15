@@ -25,8 +25,9 @@ class AffineTests(unittest.TestCase):
     def test_decrypt_affine_recovers_plaintext(self):
         output = io.StringIO()
         with contextlib.redirect_stdout(output):
-            decryptAffine.decryptAffine("0XV049EJ")
+            plaintext = decryptAffine.decryptAffine("0XV049EJ")
 
+        self.assertEqual(plaintext, "TEST1234")
         self.assertEqual(output.getvalue().strip(), "TEST1234")
         
     def test_crack_affine_recovers_plaintext(self):

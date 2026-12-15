@@ -1,10 +1,12 @@
 import EncryptDes
 
-def decryptDes(message, key):
+def decryptDes(message, key, rounds=4):
+    """Decrypt a 12-bit block encrypted with one to four toy DES rounds."""
+    EncryptDes._validate_parameters(message, key, rounds)
     r, l = message // 64, message % 64
-    k = key + (key * 512)
-    for x in range(4):
-        bit = k // (2 ** (7 + x)) % 256
+    for round_index in range(rounds - 1, -1, -1):
+        bit = EncryptDes._round_subkey(key, round_index)
+        # Reverse the round order while applying the same Feistel function.
         l, r = r, EncryptDes.f(r, bit) ^ l
     return r * 64 + l
 

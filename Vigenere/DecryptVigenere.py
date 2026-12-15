@@ -1,14 +1,9 @@
-def decrypt_vigenere(ciphertext, key):
-    """Decrypt ciphertext using the supplied Vigenere key."""
-    if not key:
-        raise ValueError("key must contain at least one ASCII letter")
+from _common import _key_shifts
 
-    key_shifts = []
-    for char in key:
-        upper_char = char.upper()
-        if len(upper_char) != 1 or not "A" <= upper_char <= "Z":
-            raise ValueError("key must contain only ASCII letters")
-        key_shifts.append(ord(upper_char) - ord("A"))
+
+def decrypt_vigenere(ciphertext, key):
+    """Decrypt ASCII letters with Vigenère, preserving case and punctuation."""
+    key_shifts = _key_shifts(key)
 
     decrypted_text = []
     key_index = 0
@@ -21,6 +16,7 @@ def decrypt_vigenere(ciphertext, key):
             decrypted_text.append(char)
             continue
 
+        # Keep key alignment identical to encryption by skipping nonletters.
         shift = key_shifts[key_index % len(key_shifts)]
         decrypted_text.append(chr((ord(char) - base - shift) % 26 + base))
         key_index += 1

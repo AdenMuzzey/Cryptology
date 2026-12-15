@@ -1,4 +1,5 @@
 from CryptoMath.GCD import gcd, modInverse
+from CryptoMath.Frequency import chi_squared_score
 import helper
 
 
@@ -6,7 +7,6 @@ def crack_affine(ciphertext):
     """Recover plaintext by testing valid Affine keys and scoring letter frequencies."""
     alphabet = helper.characters
     character_values = {char: index for index, char in enumerate(alphabet)}
-    frequency_total = sum(helper.frequency)
     encoded_values = []
 
     for char in ciphertext:
@@ -35,11 +35,8 @@ def crack_affine(ciphertext):
             if not letter_count:
                 continue
 
-            score = 0
-            for count, frequency in zip(counts, helper.frequency):
-                expected = letter_count * frequency / frequency_total
-                score += (count - expected) ** 2 / expected
-            score /= letter_count
+            # Normalize by sample count so ciphertext lengths remain comparable.
+            score = chi_squared_score(counts, helper.frequency) / letter_count
 
             if score < best_score:
                 best_score = score

@@ -1,27 +1,26 @@
 
+from _common import _key_shifts
+
 
 def vigenere_encrypt(plaintext, key):
-    """
-    Encrypts the given plaintext using the Vigenère cipher with the provided key.
-
-    :param plaintext: The text to be encrypted.
-    :param key: The encryption key.
-    :return: The encrypted ciphertext.
-    """
+    """Encrypt ASCII letters with Vigenère, preserving case and punctuation."""
     ciphertext = []
-    key_length = len(key)
+    key_shifts = _key_shifts(key)
     key_index = 0
 
     for char in plaintext:
-        if char.isalpha():
-            shift = ord(key[key_index % key_length].lower()) - ord('a')
-            if char.islower():
-                encrypted_char = chr((ord(char) - ord('a') + shift) % 26 + ord('a'))
-            else:
-                encrypted_char = chr((ord(char) - ord('A') + shift) % 26 + ord('A'))
-            ciphertext.append(encrypted_char)
-            key_index += 1
+        if "A" <= char <= "Z":
+            base = ord("A")
+        elif "a" <= char <= "z":
+            base = ord("a")
         else:
             ciphertext.append(char)
+            continue
+
+        # Advance the key only when an ASCII letter is encrypted.
+        shift = key_shifts[key_index % len(key_shifts)]
+        encrypted_char = chr((ord(char) - base + shift) % 26 + base)
+        ciphertext.append(encrypted_char)
+        key_index += 1
 
     return ''.join(ciphertext)
